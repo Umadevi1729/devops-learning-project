@@ -11,8 +11,8 @@ const trackerScript = await readFile(new URL("../site/expense-tracker/expense.js
 test("page includes its title, status, and local assets", () => {
   assert.match(html, /<title>My DevOps Learning Project<\/title>/);
   assert.match(html, /id="status"/);
-  assert.match(html, /href="\/styles\.css"/);
-  assert.match(html, /src="\/app\.js"/);
+  assert.match(html, /href="styles\.css"/);
+  assert.match(html, /src="app\.js"/);
 });
 
 test("homepage links to the expense tracker and its assets are present", () => {

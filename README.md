@@ -30,6 +30,12 @@ To preview the site, open `site/index.html` in a browser. Change the page text, 
 
 The expense tracker is available at `site/expense-tracker/index.html` and is linked from the site homepage. After deployment, open `/expense-tracker/` on the CloudFront site. Expenses, budget, currency, and display name are stored in each visitor's browser; they are not shared or synced. Currency selection changes formatting only and does not perform exchange-rate conversion.
 
+## Publish without AWS using GitHub Pages
+
+The repository includes a GitHub Pages workflow that publishes the `site/` folder. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow runs on pushes to `main` and can also be started manually from the **Actions** tab.
+
+After the workflow completes, the site is available at `https://umadevi1729.github.io/devops-learning-project/` and the expense tracker at `https://umadevi1729.github.io/devops-learning-project/expense-tracker/`. Each visitor's expenses stay in that visitor's browser and are not shared or synced.
+
 ## 2. Put the project in GitHub
 
 Create a new, empty GitHub repository. In this folder, initialize Git, add the files, and push them to a branch named `main`:
