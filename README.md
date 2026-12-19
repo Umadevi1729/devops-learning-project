@@ -32,7 +32,7 @@ The expense tracker is available at `site/expense-tracker/index.html` and is lin
 
 ## Publish without AWS using GitHub Pages
 
-The repository includes a GitHub Pages workflow that publishes the `site/` folder. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow runs on pushes to `main` and can also be started manually from the **Actions** tab.
+The repository includes a GitHub Pages workflow that publishes the `site/` folder. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow runs on pushes to `main` and can also be started manually from the **Actions** tab. If its first run failed before Pages was enabled, run **Publish to GitHub Pages** again after changing the source.
 
 After the workflow completes, the site is available at `https://umadevi1729.github.io/devops-learning-project/` and the expense tracker at `https://umadevi1729.github.io/devops-learning-project/expense-tracker/`. Each visitor's expenses stay in that visitor's browser and are not shared or synced.
 
