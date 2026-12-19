@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A clear, simple view of your spending." />
+    <meta name="theme-color" content="#f3f5ef" />
+    <title>Uma's Ledger — expense tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="expense.css" />
+    <script src="expense.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Ledger home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>ledger<span class="brand-period">.</span></span>
+        </a>
+        <label class="currency-control" for="currency-select">
+          <span class="sr-only">Currency</span>
+          <select id="currency-select" aria-label="Display currency">
+            <option value="INR">INR · ₹</option>
+            <option value="USD">USD · $</option>
+            <option value="EUR">EUR · €</option>
+            <option value="GBP">GBP · £</option>
+            <option value="CAD">CAD · $</option>
+            <option value="AUD">AUD · $</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR MONEY, IN PLAIN SIGHT</p>
+          <div class="title-row">
+            <h1 id="page-title"><span id="display-name-label">Uma</span>, spending <span class="focus-span">in focus.</span></h1>
+            <button class="edit-name-button" id="edit-name" type="button" aria-label="Change display name" title="Change display name">✎</button>
+          </div>
+          <p class="heading-copy">A little clarity goes a long way.</p>
+        </div>
+        <div class="month-control" aria-label="Choose month">
+          <button class="icon-button" id="previous-month" type="button" aria-label="Previous month">‹</button>
+          <h2 id="month-label" aria-live="polite"></h2>
+          <button class="icon-button" id="next-month" type="button" aria-label="Next month">›</button>
+        </div>
+      </section>
+
+      <p class="storage-notice" id="storage-notice" role="status" aria-live="polite"></p>
+
+      <section class="summary-grid" aria-label="Monthly summary">
+        <article class="summary-card summary-primary">
+          <div class="summary-topline"><span class="summary-icon" aria-hidden="true">↗</span><span id="summary-month">THIS MONTH</span></div>
+          <p class="summary-label">Total spent</p>
+          <p class="summary-value" id="total-spent">₹0</p>
+          <p class="summary-foot" id="spending-caption">Across all categories</p>
+        </article>
+        <article class="summary-card summary-budget">
+          <div class="summary-topline"><span class="summary-icon" aria-hidden="true">◎</span><span>YOUR LIMIT</span></div>
+          <p class="summary-label">Budget remaining</p>
+          <p class="summary-value" id="budget-remaining">Not set</p>
+          <p class="summary-foot" id="budget-caption">Choose a monthly budget below</p>
+        </article>
+        <article class="summary-card summary-count">
+          <div class="summary-topline"><span class="summary-icon" aria-hidden="true">≡</span><span>THE DETAILS</span></div>
+          <p class="summary-label">Expenses logged</p>
+          <p class="summary-value" id="expense-count">0</p>
+          <p class="summary-foot" id="count-caption">No entries this month</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Expense details">
+        <article class="surface transactions-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE LEDGER</p>
+              <h2>Recent expenses</h2>
+            </div>
+            <button class="primary-button" id="open-expense-dialog" type="button"><span aria-hidden="true">+</span> Add expense</button>
+          </div>
+          <div class="transaction-tools">
+            <label class="search-field">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="sr-only">Search expenses</span>
+              <input id="search-input" type="search" placeholder="Search expenses" autocomplete="off" />
+            </label>
+            <label class="filter-field">
+              <span class="sr-only">Filter by category</span>
+              <select id="category-filter">
+                <option value="all">All categories</option>
+                <option value="groceries">Groceries</option>
+                <option value="dining">Dining</option>
+                <option value="transport">Transport</option>
+                <option value="bills">Bills</option>
+                <option value="shopping">Shopping</option>
+                <option value="health">Health</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+          </div>
+          <div class="transaction-list" id="transaction-list" aria-live="polite"></div>
+        </article>
+
+        <aside class="side-column">
+          <article class="surface category-panel">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="section-kicker">WHERE IT GOES</p>
+                <h2>By category</h2>
+              </div>
+              <span class="category-total" id="category-total"></span>
+            </div>
+            <div class="category-list" id="category-list"></div>
+          </article>
+
+          <article class="budget-panel">
+            <div class="budget-heading">
+              <span class="budget-icon" aria-hidden="true">↗</span>
+              <div>
+                <p class="section-kicker">A GENTLE GUARDRAIL</p>
+                <h2>Monthly budget</h2>
+              </div>
+            </div>
+            <p class="budget-copy">Set a limit that feels right for you.</p>
+            <label class="budget-input-wrap">
+              <span id="budget-currency-symbol">₹</span>
+              <span class="sr-only">Monthly budget amount</span>
+              <input id="budget-input" type="number" min="0" step="500" inputmode="decimal" placeholder="e.g. 50000" />
+              <span class="budget-period">/ month</span>
+            </label>
+            <p class="budget-status" id="budget-status" aria-live="polite">No budget set</p>
+          </article>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span class="footer-mark" aria-hidden="true">L</span>
+        <p>Your expenses stay on this device.</p>
+        <span class="footer-rule" aria-hidden="true"></span>
+        <p>Small steps, clearer picture.</p>
+      </footer>
+    </main>
+
+    <dialog class="expense-dialog" id="expense-dialog" aria-labelledby="dialog-title">
+      <form id="expense-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker">ADD TO YOUR LEDGER</p>
+            <h2 id="dialog-title">New expense</h2>
+          </div>
+          <button class="icon-button close-button" id="close-expense-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label class="form-label" for="expense-name">What was it for?</label>
+        <input class="form-control" id="expense-name" name="name" type="text" maxlength="80" placeholder="e.g. Weekly groceries" required autocomplete="off" />
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="expense-amount">Amount</label>
+            <div class="amount-input-wrap"><span id="form-currency-symbol">₹</span><input class="form-control" id="expense-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required /></div>
+          </div>
+          <div>
+            <label class="form-label" for="expense-date">Date</label>
+            <input class="form-control" id="expense-date" name="date" type="date" required />
+          </div>
+        </div>
+        <label class="form-label" for="expense-category">Category</label>
+        <select class="form-control" id="expense-category" name="category">
+          <option value="groceries">Groceries</option>
+          <option value="dining">Dining</option>
+          <option value="transport">Transport</option>
+          <option value="bills">Bills</option>
+          <option value="shopping">Shopping</option>
+          <option value="health">Health</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-expense" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save expense</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="expense-dialog" id="name-dialog" aria-labelledby="name-dialog-title">
+      <form id="name-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker">PERSONALIZE YOUR LEDGER</p>
+            <h2 id="name-dialog-title">Your name</h2>
+          </div>
+          <button class="icon-button close-button" id="close-name-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label class="form-label" for="display-name">Name shown on the dashboard</label>
+        <input class="form-control" id="display-name" name="name" type="text" maxlength="32" required autocomplete="name" />
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-name" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save name</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

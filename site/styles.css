@@ -28,3 +28,6 @@ button:hover { background: #1d4ed8; }
 button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
 
 .next-step { margin-bottom: 0; font-size: 0.95rem; }
+.tracker-link { margin: 1.5rem 0 0; }
+.tracker-link a { display: inline-flex; align-items: center; gap: 0.5rem; color: #145844; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.tracker-link a:hover { color: #0e3c2f; }

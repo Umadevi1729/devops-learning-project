@@ -28,6 +28,8 @@ npm test
 
 To preview the site, open `site/index.html` in a browser. Change the page text, run the tests again, and keep the change if they pass.
 
+The expense tracker is available at `site/expense-tracker/index.html` and is linked from the site homepage. After deployment, open `/expense-tracker/` on the CloudFront site. Expenses, budget, currency, and display name are stored in each visitor's browser; they are not shared or synced. Currency selection changes formatting only and does not perform exchange-rate conversion.
+
 ## 2. Put the project in GitHub
 
 Create a new, empty GitHub repository. In this folder, initialize Git, add the files, and push them to a branch named `main`:
